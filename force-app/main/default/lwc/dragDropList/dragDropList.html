@@ -1,0 +1,61 @@
+<template>
+    <div class="slds-form-element__control">
+    <div class="slds-dueling-list">
+        <div class="slds-dueling-list__column">
+            
+          <div class="slds-dueling-list__options" aura:id="items"  role="application" style="height: 400px;">
+                    <div aria-describedby="option-drag-label" aria-multiselectable="true" class="slds-listbox slds-listbox_vertical" 
+                        role="listbox" tabindex="0" aria-live="assertive">
+                        
+                        <template for:each={options} for:item="item" for:index="index">
+                       
+                            
+                            <div class="slds-listbox__item"
+                                data-value = {item.id}
+                                key = {item.id}  
+                                tabindex={item.sort}
+                                onclick={handleListClick}
+                                title={index}
+                                draggable="true" 
+                                ondrop={Drop}
+                                ondragstart={DragStart}
+                                ondragover={DragOver}
+                                role="option" 
+                                aria-selected={item.selected}
+                                >
+                                
+
+
+                                <div class="slds-listbox__option slds-listbox__option_plain slds-media slds-media_small slds-media_inline" >
+                                    <span class="slds-media__body">
+                                    <span id={item.id} class="slds-truncate">{item.value}</span>
+                                  </span>
+                                  
+                                </div> 
+                            </div>
+                            
+                        
+                        </template>
+                    </div>
+               
+            </div>
+                
+                
+
+        </div>
+
+        <div class="slds-dueling-list__column " >
+                
+            <button class="slds-button slds-button--icon-container slds-button--icon-small" title="Up" onclick={handleReorderItemUp} >
+                <lightning-button-icon icon-name="utility:up"   variant="brand" alternative-text="Add user" class="slds-m-left_xx-small" title="Move Selection Up"></lightning-button-icon>
+            </button>
+            <br>
+            <button class="slds-button slds-button--icon-container slds-button--icon-small" title="Down" onclick={handleReorderItemDown}>
+                <lightning-button-icon icon-name="utility:down"   variant="brand" alternative-text="Add user" class="slds-m-left_xx-small" title="Move Selection Down"></lightning-button-icon>
+            </button>
+            
+        </div>
+</div>
+</div>
+
+</template>
